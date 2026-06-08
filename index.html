@@ -2,18 +2,75 @@
 <html>
   <head>
     <meta charset="UTF-8">
-    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
     <link href="./styles.css" rel="stylesheet">
-    <title>Hello World!</title>
+    <link rel="icon" href="./logo.png">
+    <title>MyCreds</title>
   </head>
   <body>
-    <h1>Hello World!</h1>
-    We are using Node.js <span id="node-version"></span>,
-    Chromium <span id="chrome-version"></span>,
-    and Electron <span id="electron-version"></span>.
+    <div id="app">
+      <div id="view-list" class="view active">
+        <header>
+          <h1>Credentials</h1>
+          <div class="win-controls">
+            <button class="btn-win btn-minimize">&#x2014;</button>
+            <button class="btn-win btn-maximize">&#x25A1;</button>
+            <button class="btn-win btn-win-close">&#x2715;</button>
+          </div>
+        </header>
+        <div id="cred-list"></div>
+        <button id="btn-add" class="fab">+</button>
+      </div>
 
-    <!-- You can also require other files to run in this process -->
+      <div id="view-add-title" class="view">
+        <header>
+          <button class="btn-back" data-view="view-list">&larr;</button>
+          <h1>New Credential</h1>
+          <div class="win-controls">
+            <button class="btn-win btn-minimize">&#x2014;</button>
+            <button class="btn-win btn-maximize">&#x25A1;</button>
+            <button class="btn-win btn-win-close">&#x2715;</button>
+          </div>
+        </header>
+        <div class="form-group">
+          <label for="input-title">Title</label>
+          <input id="input-title" type="text" placeholder="e.g. GitHub" autofocus>
+        </div>
+        <div class="form-group">
+          <label for="input-fields">Field names (comma separated)</label>
+          <input id="input-fields" type="text" placeholder="e.g. username, password, url">
+        </div>
+        <button id="btn-next" class="btn-primary">Next</button>
+      </div>
+
+      <div id="view-add-values" class="view">
+        <header>
+          <button class="btn-back" data-view="view-add-title">&larr;</button>
+          <h1 id="values-title">New Credential</h1>
+          <div class="win-controls">
+            <button class="btn-win btn-minimize">&#x2014;</button>
+            <button class="btn-win btn-maximize">&#x25A1;</button>
+            <button class="btn-win btn-win-close">&#x2715;</button>
+          </div>
+        </header>
+        <div id="values-fields"></div>
+        <button id="btn-save" class="btn-primary">Save</button>
+      </div>
+
+      <div id="view-detail" class="view">
+        <header>
+          <button class="btn-back" data-view="view-list">&larr;</button>
+          <h1 id="detail-title">Credential</h1>
+          <div class="win-controls">
+            <button class="btn-win btn-minimize">&#x2014;</button>
+            <button class="btn-win btn-maximize">&#x25A1;</button>
+            <button class="btn-win btn-win-close">&#x2715;</button>
+          </div>
+        </header>
+        <div id="detail-fields"></div>
+      </div>
+    </div>
+
     <script src="./renderer.js"></script>
   </body>
 </html>

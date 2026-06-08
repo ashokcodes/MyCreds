@@ -1,22 +1,27 @@
 {
-  "name": "minimal-repro",
+  "name": "my-creds",
   "version": "1.0.0",
-  "description": "A minimal Electron application",
+  "description": "Desktop credentials vault built with Electron. Store, view, and copy credentials with a dark UI and local SQLite storage.",
   "main": "main.js",
   "scripts": {
     "start": "electron ."
   },
-  "repository": "https://github.com/electron/minimal-repro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashokcodes/MyCreds.git"
+  },
   "keywords": [
-    "Electron",
-    "quick",
-    "start",
-    "tutorial",
-    "demo"
+    "credentials",
+    "vault",
+    "electron",
+    "password-manager"
   ],
-  "author": "GitHub",
+  "author": "ashokcodes",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^42.3.0"
+    "electron": "^42.3.3"
+  },
+  "dependencies": {
+    "sql.js": "^1.14.1"
   }
 }
