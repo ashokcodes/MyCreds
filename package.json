@@ -4,7 +4,27 @@
   "description": "Desktop credentials vault built with Electron. Store, view, and copy credentials with a dark UI and local SQLite storage.",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder",
+    "release": "electron-builder --publish always"
+  },
+  "build": {
+    "appId": "com.ashokcodes.mycreds",
+    "productName": "MyCreds",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "logo.png"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "logo.png"
+    }
   },
   "repository": {
     "type": "git",
@@ -19,7 +39,8 @@
   "author": "ashokcodes",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^42.3.3"
+    "electron": "^42.3.3",
+    "electron-builder": "^26.15.2"
   },
   "dependencies": {
     "sql.js": "^1.14.1"
